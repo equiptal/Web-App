@@ -1034,9 +1034,11 @@ export const en = {
     fuelType: { diesel: "Diesel", petrol: "Petrol", electric: "Electric", hybrid: "Hybrid" },
     paymentTerm: {
       upfront: "Upfront",
-      daily: "Daily",
+      "net-0": "Net 0",
       "net-30": "Net 30",
       "net-60": "Net 60",
+      "net-90": "Net 90",
+      daily: "Daily",
       "end-of-job": "End of job",
     },
     paymentMethod: { "bank-transfer": "Bank transfer", cash: "Cash" },

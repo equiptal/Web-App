@@ -231,8 +231,11 @@ export type FuelType = "diesel" | "petrol" | "electric" | "hybrid"; // AC-26 def
 // but neither is offered as a selectable option.
 export const FUEL_TYPES: FuelType[] = ["diesel", "electric"];
 
-export type PaymentTerm = "upfront" | "daily" | "net-30" | "net-60" | "end-of-job"; // AC-36
-export const PAYMENT_TERMS: PaymentTerm[] = ["upfront", "daily", "net-30", "net-60", "end-of-job"];
+export type PaymentTerm = "upfront" | "net-0" | "net-30" | "net-60" | "net-90" | "daily" | "end-of-job"; // AC-36
+// The UI offers the app's five options only (BR-04, G3). `daily` and `end-of-job` stay in the type (and in
+// the app mapping and the labels) so a request already holding one still reads everywhere, but neither is
+// offered as a selectable option. Same precedent as FUEL_TYPES.
+export const PAYMENT_TERMS: PaymentTerm[] = ["upfront", "net-0", "net-30", "net-60", "net-90"];
 
 export type PaymentMethod = "bank-transfer" | "cash"; // AC-36
 export const PAYMENT_METHODS: PaymentMethod[] = ["bank-transfer", "cash"];

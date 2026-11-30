@@ -133,9 +133,12 @@ const SLA_MAP: Record<string, CreateRequestPayload["breakdownResponseSla"]> = {
 /** AC-36: UI payment terms → backend enum (`upfront` already matches). */
 const PAYMENT_TERMS_MAP: Record<string, string> = {
   upfront: "upfront",
-  daily: "per_day",
+  "net-0": "net_0",
   "net-30": "net_30",
   "net-60": "net_60",
+  "net-90": "net_90",
+  // Retired from the picker (BR-04) but kept so a draft that still holds one maps.
+  daily: "per_day",
   "end-of-job": "end_of_job",
 };
 

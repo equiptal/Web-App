@@ -843,9 +843,11 @@ export const ar: Dictionary = {
     fuelType: { diesel: "ديزل", petrol: "بنزين", electric: "كهربائي", hybrid: "هجين" },
     paymentTerm: {
       upfront: "مقدمًا",
-      daily: "يومي",
+      "net-0": "صافي 0",
       "net-30": "صافي 30",
       "net-60": "صافي 60",
+      "net-90": "صافي 90",
+      daily: "يومي",
       "end-of-job": "نهاية العمل",
     },
     paymentMethod: { "bank-transfer": "تحويل بنكي", cash: "نقدًا" },

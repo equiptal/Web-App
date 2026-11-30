@@ -67,6 +67,7 @@ export const fulfillmentLabel = (v: string, L: LFn): string => lookup(FULFILLMEN
 const PAYMENT_TERMS: Record<string, [string, string]> = {
   UPFRONT: ["Upfront", "مقدمًا"],
   DAILY: ["Daily", "يومي"],
+  PERDAY: ["Per day", "يومياً"], // the app's stored value `per_day`, retired from the picker (BR-04)
   NET0: ["Net 0", "فوري"],
   NET30: ["Net 30 days", "صافي 30 يومًا"],
   NET60: ["Net 60 days", "صافي 60 يومًا"],

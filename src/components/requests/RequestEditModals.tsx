@@ -158,9 +158,13 @@ const RENTAL_OPTS: Opt[] = [
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- kept for the hidden overtime picker
 const OVERTIME_OPTS: Opt[] = [{ v: "0", en: "None", ar: "بدون" }, { v: "1.5X", en: "1.5×", ar: "1.5×" }, { v: "2X", en: "2×", ar: "2×" }];
 const PAYTERMS_OPTS: Opt[] = [
-  { v: "upfront", en: "Upfront", ar: "مقدماً" }, { v: "per_day", en: "Per day", ar: "يومياً" },
+  { v: "upfront", en: "Upfront", ar: "مقدماً" }, { v: "net_0", en: "Net 0", ar: "خلال 0 يوم" },
   { v: "net_30", en: "Net 30", ar: "خلال 30 يوم" }, { v: "net_60", en: "Net 60", ar: "خلال 60 يوم" },
-  { v: "end_of_job", en: "End of job", ar: "نهاية المهمة" },
+  { v: "net_90", en: "Net 90", ar: "خلال 90 يوم" },
+];
+// BR-04: retired from the picker, but a request that already holds one keeps it selected (see `payTermsOpts`).
+const RETIRED_PAYTERMS_OPTS: Opt[] = [
+  { v: "per_day", en: "Per day", ar: "يومياً" }, { v: "end_of_job", en: "End of job", ar: "نهاية المهمة" },
 ];
 const MAINT_OPTS: Opt[] = [{ v: "supplier", en: "Supplier", ar: "المؤجّر" }, { v: "rentee", en: "Me (renter)", ar: "أنا (المستأجر)" }];
 const SLA_OPTS: Opt[] = [
@@ -356,6 +360,10 @@ export function EditRequestModal({ r, ar, L, onClose, onSaved, siblingIds }: { r
 
   // ── Preferences ──
   const [payTerms, setPayTerms] = useState(s(r.paymentTerms));
+  // Judged from the stored value, not the live one: the retired option stays in the list until the renter
+  // saves another, so picking a different term and changing their mind still works.
+  const retiredPayTerm = RETIRED_PAYTERMS_OPTS.find((o) => o.v === s(r.paymentTerms));
+  const payTermsOpts = retiredPayTerm ? [retiredPayTerm, ...PAYTERMS_OPTS] : PAYTERMS_OPTS;
   const [maint, setMaint] = useState(s(r.maintenanceResponsibility));
   const [sla, setSla] = useState(s((r as Record<string, unknown>).breakdownResponseSla));
   const [budget, setBudget] = useState(s(r.budgetCeiling));
@@ -680,7 +688,7 @@ export function EditRequestModal({ r, ar, L, onClose, onSaved, siblingIds }: { r
           {/* ── 4 · Preferences ── */}
           <SecH icon="tune">{L("Preferences", "التفضيلات")}</SecH>
           <div className="grid grid-cols-2 gap-3">
-            <Sel label={L("Payment terms", "شروط الدفع")} value={payTerms} onChange={setPayTerms} opts={PAYTERMS_OPTS} />
+            <Sel label={L("Payment terms", "شروط الدفع")} value={payTerms} onChange={setPayTerms} opts={payTermsOpts} />
             <Sel label={L("Maintenance by", "الصيانة من قبل")} value={maint} onChange={setMaint} opts={MAINT_OPTS} />
             {supplierMaintains && (
               <Sel label={L("Breakdown response", "زمن الاستجابة للأعطال")} value={sla} onChange={setSla} opts={SLA_OPTS} />
